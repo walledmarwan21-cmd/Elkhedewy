@@ -1,0 +1,354 @@
+تم إضافة صفحات خدمات ديناميكية بالكامل. عند النقر على أي خدمة من الصفحة الرئيسية، سيتم نقلك إلى صفحة تفصيلية جديدة تشمل شرح الخدمة، طرق الدفع المتاحة، والأسعار (مع خيارات الباقة الشهرية أو السنوية).
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Al-Khedawy | Legal Accounting & Auditing Office</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter + Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Poppins', sans-serif;
+            background-color: #0F0A1A;
+            color: #EDF2F8;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+        /* Royal Purple + Gold Theme */
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F2CF66;
+            --gold-dark: #B28B1A;
+            --royal-purple: #4A1D6D;
+            --deep-purple: #2C1342;
+            --card-bg: #1E1330;
+            --border-gold: rgba(212, 175, 55, 0.35);
+            --shadow-gold: 0 20px 35px -12px rgba(212, 175, 55, 0.2);
+            --glow-gold: 0 0 14px rgba(212, 175, 55, 0.3);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #2C1B3A; }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+        .gold-text { color: var(--gold); }
+        .gold-border { width: 80px; height: 3px; background: var(--gold); margin: 0.8rem auto 1.8rem; border-radius: 3px; }
+        .btn-outline-gold {
+            background: transparent;
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.25s ease;
+            cursor: pointer;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+        .btn-outline-gold:hover {
+            background: var(--gold);
+            color: #2C1342;
+            box-shadow: 0 0 14px rgba(212, 175, 55, 0.5);
+        }
+        .btn-solid-gold {
+            background: var(--gold);
+            color: #2C1342;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            transition: 0.2s;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-solid-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(212, 175, 55, 0.3);
+        }
+        nav {
+            background: rgba(21, 11, 36, 0.94);
+            backdrop-filter: blur(14px);
+            padding: 1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-gold);
+        }
+        .logo h2 { font-size: 1.8rem; font-weight: 800; }
+        .logo span { color: var(--gold); }
+        .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: #E0E4F0; font-weight: 500; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+        .menu-icon { display: none; font-size: 1.6rem; cursor: pointer; color: var(--gold); }
+        section { padding: 5rem 6%; }
+        .section-title { text-align: center; font-size: 2.7rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .section-sub { text-align: center; color: #C9B8E6; max-width: 650px; margin: 0 auto 2rem; }
+        .hero { min-height: 88vh; display: flex; align-items: center; background: radial-gradient(ellipse at 30% 40%, #3B1A5C, #150B24); }
+        .hero-content { max-width: 750px; }
+        .hero h1 { font-size: 3.8rem; font-weight: 800; line-height: 1.2; }
+        .hero p { font-size: 1.2rem; margin: 1.5rem 0 2rem; color: #D9CDF2; }
+        .hero-stats { display: flex; gap: 2.5rem; margin: 2rem 0; }
+        .stat-item h3 { font-size: 2.2rem; color: var(--gold); font-weight: 800; }
+        .services-grid, .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+        .service-card, .team-card { background: var(--card-bg); padding: 2rem 1.5rem; border-radius: 28px; text-align: center; transition: all 0.3s; border: 1px solid rgba(212, 175, 55, 0.2); cursor: pointer; }
+        .service-card:hover, .team-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+        .service-card i { font-size: 2.8rem; color: var(--gold); margin-bottom: 1.2rem; }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 0.8rem; }
+        .contact-wrapper { max-width: 720px; margin: 0 auto; background: var(--card-bg); padding: 2.5rem; border-radius: 36px; border: 1px solid var(--border-gold); }
+        .form-group { margin-bottom: 1.3rem; }
+        input, textarea { width: 100%; padding: 1rem 1.2rem; background: #20163A; border: 1px solid #45347A; border-radius: 20px; color: white; font-family: 'Inter', sans-serif; }
+        input:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 6px rgba(212, 175, 55, 0.4); }
+        footer { background: #0E0819; padding: 2.5rem 6%; text-align: center; border-top: 1px solid var(--border-gold); }
+        .social-icons a { color: #B8A9D4; font-size: 1.5rem; margin: 0 0.7rem; display: inline-block; transition: 0.2s; }
+        .social-icons a:hover { color: var(--gold); transform: scale(1.1); }
+        .toast-message { position: fixed; bottom: 2rem; right: 2rem; background: var(--gold); color: #2C1342; padding: 0.9rem 2rem; border-radius: 50px; font-weight: bold; z-index: 2000; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+        /* Service Detail Page Styles (hidden initially, shown via JS) */
+        .service-detail-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0F0A1A;
+            z-index: 2001;
+            overflow-y: auto;
+            padding: 2rem 5%;
+        }
+        .service-detail-container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            background: var(--card-bg);
+            border-radius: 48px;
+            padding: 2.5rem;
+            border: 1px solid var(--border-gold);
+            position: relative;
+        }
+        .close-detail {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-size: 2rem;
+            color: var(--gold);
+            cursor: pointer;
+            background: rgba(0,0,0,0.4);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .close-detail:hover { background: var(--gold); color: #2C1342; }
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+            background: #251B3A;
+            padding: 1rem;
+            border-radius: 28px;
+        }
+        .payment-method { background: #1A112E; padding: 0.5rem 1.2rem; border-radius: 50px; color: var(--gold-light); font-weight: 500; }
+        .price-option { background: #2C1342; border-radius: 20px; padding: 1rem; margin: 1rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-left: 4px solid var(--gold); }
+        .price-badge { font-size: 1.8rem; font-weight: 800; color: var(--gold); }
+        @media (max-width: 900px) {
+            .nav-links { position: fixed; top: 75px; left: -100%; background: #1C1130; width: 70%; height: 100vh; flex-direction: column; padding: 2rem; transition: 0.3s; border-right: 2px solid var(--gold); gap: 2rem; z-index: 999; }
+            .nav-links.active { left: 0; }
+            .menu-icon { display: block; }
+            .hero h1 { font-size: 2.6rem; }
+            .section-title { font-size: 2rem; }
+            section { padding: 3rem 5%; }
+        }
+    </style>
+</head>
+<body>
+<div class="toast-message" id="liveToast">✓ Message sent successfully</div>
+
+<nav>
+    <div class="logo"><h2>AL-<span>KHEDAWY</span></h2></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#team" class="nav-link">Experts</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="menu-icon" id="menuIcon"><i class="fas fa-bars"></i></div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>AL-KHEDAWY<br><span class="gold-text">Accounting & Legal Audit</span></h1>
+        <p>Excellence in financial integrity, statutory audit, and legal advisory. Your trusted partner for precision, compliance, and sustainable growth since 2005.</p>
+        <div class="hero-stats"><div class="stat-item"><h3 id="yearsCount">0</h3><p>Years of Excellence</p></div><div class="stat-item"><h3 id="clientsCount">0</h3><p>Trusted Clients</p></div><div class="stat-item"><h3 id="projectsCount">0</h3><p>Audits & Reviews</p></div></div>
+        <button class="btn-outline-gold" onclick="scrollToContact()"><i class="fas fa-calendar-check"></i> Free Consultation</button>
+    </div>
+</section>
+
+<!-- Services Section (clickable cards) -->
+<section id="services">
+    <h2 class="section-title">Premium <span class="gold-text">Services</span></h2>
+    <div class="gold-border"></div>
+    <p class="section-sub">Click on any service to view detailed information, pricing & payment methods.</p>
+    <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<!-- About Section -->
+<section id="about">
+    <h2 class="section-title">About <span class="gold-text">Al-Khedawy</span></h2>
+    <div class="gold-border"></div>
+    <div class="about-flex" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div style="flex:2"><p>Founded in 2005, Al-Khedawy Office has grown into a premier provider of accounting, auditing, and legal services. Our integrated approach combines rigorous financial analysis with in-depth legal expertise.</p><p>Head Office located at <strong class="gold-text">Misr Station Area, Alexandria, Egypt</strong> – Next to Alexandria Central Court.</p><button class="btn-solid-gold" style="margin-top:1rem" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Work With Us</button></div>
+        <div style="flex:1.2; background:#1E1330; padding:1.5rem; border-radius:28px; border-left:4px solid var(--gold);"><i class="fas fa-eye gold-text"></i><h3>Vision</h3><p>Transparent, trustworthy audit & legal consulting.</p><i class="fas fa-rocket gold-text" style="margin-top:1rem; display:inline-block"></i><h3>Mission</h3><p>Empower businesses with precise financial reporting & strategic legal guidance.</p></div>
+    </div>
+</section>
+
+<!-- Team Section (Real Names) -->
+<section id="team">
+    <h2 class="section-title">Golden <span class="gold-text">Experts</span></h2>
+    <div class="gold-border"></div>
+    <div class="team-grid">
+        <div class="team-card"><i class="fas fa-user-tie"></i><h3>Mohamed Ahmed Abbas</h3><p>Founder & Managing Partner</p><small>CPA, Legal Audit Expert</small></div>
+        <div class="team-card"><i class="fas fa-user-graduate"></i><h3>Maryam Mohamed Ahmed Abbas</h3><p>Executive Secretary & Office Director</p><small>Strategic Coordination</small></div>
+        <div class="team-card"><i class="fas fa-chart-simple"></i><h3>Yasmine</h3><p>Senior Accountant</p><small>Tax Compliance</small></div>
+        <div class="team-card"><i class="fas fa-calculator"></i><h3>Ibrahim</h3><p>Chief Accountant / Auditor</p><small>Internal Audit</small></div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <h2 class="section-title">Let’s <span class="gold-text">Connect</span></h2>
+    <div class="gold-border"></div>
+    <div class="contact-wrapper"><form id="contactForm"><div class="form-group"><input type="text" id="fullName" placeholder="Full name" required></div><div class="form-group"><input type="email" id="email" placeholder="Email address" required></div><div class="form-group"><input type="tel" id="phone" placeholder="Phone number" required></div><div class="form-group"><textarea rows="3" id="message" placeholder="Tell us about your inquiry..."></textarea></div><button type="submit" class="btn-solid-gold"><i class="fas fa-paper-plane"></i> Send Message</button></form></div>
+</section>
+
+<footer><div class="social-icons"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a></div><p style="margin-top:1rem;">© 2025 Al-Khedawy Office — Misr Station, Alexandria, Egypt</p></footer>
+
+<!-- Dynamic Service Detail Modal -->
+<div id="serviceDetailPage" class="service-detail-page">
+    <div class="service-detail-container">
+        <div class="close-detail" id="closeDetailBtn"><i class="fas fa-times"></i></div>
+        <h1 id="detailTitle" style="font-size:2.5rem; margin-bottom:1rem;"></h1>
+        <div id="detailDescription" style="font-size:1.1rem; line-height:1.6; margin:1rem 0;"></div>
+        <h3 class="gold-text" style="margin:1.5rem 0 0.5rem;"><i class="fas fa-credit-card"></i> Payment Methods</h3>
+        <div id="detailPaymentMethods" class="payment-methods"></div>
+        <h3 class="gold-text" style="margin:1.5rem 0 0.5rem;"><i class="fas fa-tags"></i> Pricing Plans</h3>
+        <div id="detailPricing"></div>
+        <button class="btn-solid-gold" style="margin-top:2rem; display:inline-block;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'}); closeServiceDetail();">Request This Service</button>
+    </div>
+</div>
+
+<script>
+    // Service Data with description, payment methods & pricing (EGP)
+    const servicesData = [
+        { id: 0, title: "Financial Audit", icon: "fas fa-chart-line", description: "Comprehensive audit of financial statements in accordance with IAS/IFRS. Our team ensures full compliance, detects irregularities, and provides an independent opinion to enhance credibility with stakeholders.", paymentMethods: ["Bank Transfer", "Credit Card (Visa/Mastercard)", "InstaPay", "Corporate Cheque"], pricing: [{ name: "Startup Package", price: "12,500 EGP", details: "For small businesses up to 5M turnover" }, { name: "Corporate Audit", price: "22,900 EGP", details: "Medium enterprises + consolidated statements" }, { name: "Annual Retainer", price: "58,000 EGP", details: "Quarterly reviews + full year audit" }] },
+        { id: 1, title: "Legal Advisory", icon: "fas fa-balance-scale", description: "Expert legal consultation, corporate litigation, arbitration, and contract drafting. We protect your business interests and ensure legal compliance under Egyptian law.", paymentMethods: ["Bank Transfer", "Cash at Office", "Credit Card", "Fawry"], pricing: [{ name: "Per Hour Consultation", price: "2,500 EGP", details: "Legal advisory - hourly rate" }, { name: "Monthly Retainer", price: "18,000 EGP", details: "Unlimited calls & 2 meetings/month" }, { name: "Case Representation", price: "From 35,000 EGP", details: "Court representation & arbitration" }] },
+        { id: 2, title: "Tax Consulting", icon: "fas fa-file-invoice-dollar", description: "Strategic tax planning, filing of all tax returns (income, VAT, stamp), representation before tax authorities, and dispute resolution.", paymentMethods: ["Bank Transfer", "Vodafone Cash", "InstaPay", "Cheque"], pricing: [{ name: "One-Time Filing", price: "4,500 EGP", details: "Single tax return preparation & filing" }, { name: "Quarterly Support", price: "12,000 EGP", details: "3 months of full tax compliance" }, { name: "Annual Contract", price: "42,000 EGP", details: "Full year tax representation & advisory" }] },
+        { id: 3, title: "Business Setup", icon: "fas fa-building", description: "Full-cycle company incorporation: legal structuring, commercial registry, tax ID, and licensing. We handle all governmental procedures.", paymentMethods: ["Bank Transfer", "Credit Card", "Cash", "Fawry"], pricing: [{ name: "LLC Formation", price: "15,000 EGP", details: "Includes legal documents & registration" }, { name: "Branch Setup", price: "22,000 EGP", details: "Foreign company branch registration" }, { name: "License Renewal", price: "5,500 EGP", details: "Annual commercial license renewal" }] },
+        { id: 4, title: "Internal Audit", icon: "fas fa-shield-alt", description: "Risk assessment, internal control evaluation, and process improvement. We help you mitigate fraud and operational risks.", paymentMethods: ["Bank Transfer", "InstaPay", "Credit Card", "Company Cheque"], pricing: [{ name: "Basic Review", price: "9,900 EGP", details: "Single department audit" }, { name: "Full Internal Audit", price: "28,000 EGP", details: "Complete organization audit" }, { name: "Retainer (Quarterly)", price: "45,000 EGP", details: "Ongoing internal audit support" }] },
+        { id: 5, title: "Valuation Services", icon: "fas fa-hand-holding-usd", description: "Business valuation for M&A, partner buyouts, or investment readiness. Certified reports accepted by banks and authorities.", paymentMethods: ["Bank Transfer", "Credit Card", "InstaPay"], pricing: [{ name: "Startup Valuation", price: "17,500 EGP", details: "For seed/early stage" }, { name: "M&A Valuation", price: "38,000 EGP", details: "Full due diligence & valuation" }, { name: "Asset Valuation", price: "8,500 EGP", details: "Tangible & intangible assets" }] }
+    ];
+
+    // Render services grid
+    const servicesGrid = document.getElementById('servicesGrid');
+    function renderServices() {
+        servicesGrid.innerHTML = '';
+        servicesData.forEach(service => {
+            const card = document.createElement('div');
+            card.className = 'service-card';
+            card.innerHTML = `<i class="${service.icon}"></i><h3>${service.title}</h3><p>Click for details & pricing</p>`;
+            card.addEventListener('click', () => openServiceDetail(service.id));
+            servicesGrid.appendChild(card);
+        });
+    }
+    renderServices();
+
+    // Service Detail Modal Logic
+    const detailPage = document.getElementById('serviceDetailPage');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailDescription = document.getElementById('detailDescription');
+    const detailPaymentMethodsDiv = document.getElementById('detailPaymentMethods');
+    const detailPricingDiv = document.getElementById('detailPricing');
+    const closeDetailBtn = document.getElementById('closeDetailBtn');
+
+    function openServiceDetail(id) {
+        const service = servicesData.find(s => s.id === id);
+        if (!service) return;
+        detailTitle.innerText = service.title;
+        detailDescription.innerText = service.description;
+        // Render payment methods
+        detailPaymentMethodsDiv.innerHTML = '';
+        service.paymentMethods.forEach(method => {
+            const badge = document.createElement('span');
+            badge.className = 'payment-method';
+            badge.innerHTML = `<i class="fas fa-check-circle" style="margin-left:6px; font-size:0.8rem;"></i> ${method}`;
+            detailPaymentMethodsDiv.appendChild(badge);
+        });
+        // Render pricing options
+        detailPricingDiv.innerHTML = '';
+        service.pricing.forEach(plan => {
+            const priceOption = document.createElement('div');
+            priceOption.className = 'price-option';
+            priceOption.innerHTML = `<div><strong style="font-size:1.2rem;">${plan.name}</strong><br><span style="font-size:0.85rem; color:#C9B8E6;">${plan.details}</span></div><div class="price-badge">${plan.price}</div>`;
+            detailPricingDiv.appendChild(priceOption);
+        });
+        detailPage.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+    function closeServiceDetail() {
+        detailPage.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+    closeDetailBtn.addEventListener('click', closeServiceDetail);
+    detailPage.addEventListener('click', (e) => { if(e.target === detailPage) closeServiceDetail(); });
+
+    // Additional functions: counter, toast, mobile menu, form
+    const yearsEl = document.getElementById('yearsCount');
+    const clientsEl = document.getElementById('clientsCount');
+    const projectsEl = document.getElementById('projectsCount');
+    let years = 0, clients = 0, projects = 0;
+    function animateStats() {
+        let interval = setInterval(() => {
+            let updated = false;
+            if (years < 20) { years += 2; years = Math.min(years, 20); yearsEl.innerText = years; updated = true; }
+            if (clients < 580) { clients += 28; clients = Math.min(clients, 580); clientsEl.innerText = clients; updated = true; }
+            if (projects < 2430) { projects += 95; projects = Math.min(projects, 2430); projectsEl.innerText = projects; updated = true; }
+            if (!updated) clearInterval(interval);
+        }, 35);
+    }
+    const heroSection = document.querySelector('#home');
+    let animated = false;
+    function checkStats() { if (!animated && heroSection.getBoundingClientRect().top < window.innerHeight - 100) { animated = true; animateStats(); } }
+    window.addEventListener('scroll', checkStats);
+    window.addEventListener('load', checkStats);
+
+    // Mobile menu
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinksContainer = document.getElementById('navLinks');
+    menuIcon.addEventListener('click', () => navLinksContainer.classList.toggle('active'));
+    document.querySelectorAll('.nav-link').forEach(link => { link.addEventListener('click', () => navLinksContainer.classList.remove('active')); });
+
+    // Form toast
+    const form = document.getElementById('contactForm');
+    const toast = document.getElementById('liveToast');
+    function showToastMessage(msg) { toast.innerText = msg; toast.style.opacity = '1'; setTimeout(() => toast.style.opacity = '0', 3000); }
+    form.addEventListener('submit', (e) => { e.preventDefault(); const name = document.getElementById('fullName').value.trim(), email = document.getElementById('email').value.trim(); if (!name || !email) { showToastMessage("❌ Please fill required fields."); return; } showToastMessage("✨ Thank you! Our team will contact you shortly."); form.reset(); });
+    window.scrollToContact = () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+</script>
+</body>
+</html>
+```
